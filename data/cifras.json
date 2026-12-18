@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-12",
+  "songs": [
+    {
+      "id": "fica-jesus-medley",
+      "title": "Fica Jesus / Deus Está Neste Lugar / Homem Das Mãos Furadas / Homem de Branco",
+      "artist": "Eurice Diniz",
+      "key": "Eb",
+      "originalKey": "Eb",
+      "bpm": 68,
+      "category": "Adoração",
+      "fontSize": 10.5,
+      "chordColor": "#0284C7",
+      "updatedAt": "2026-12-12",
+      "content": "[Intro] Eb9  Ab9  Cm7  Bb  Ab9\n\n      Eb9\nUma coisa eu\"tou\" sentindo aqui agora\n          Bb            Eb9   Ab/C Bb/D\nQue Deus está, neste lugar\n      Eb9            Eb4          Eb\nUma coisa eu\"tou\" sentindo aqui agora\n             Bb         Eb9\nQue Deus está, neste lugar\n\n Eb9    Eb/G       Ab9\nDeus está neste lugar, neste lugar\nBb                Cm7            Bb/D\nDeus está neste lugar, neste lugar\nEb9           Eb/G    Ab9\nO Espírito Santo me revela\n           Bb4   Bb    Eb9     Ab/Bb\nQue Deus está neste lugar\n\n Eb9               Ab9              Cm\nDeus está neste lugar, neste lugar\n Bb9                Cm             Bb/D\nDeus está neste lugar, neste lugar\n  Eb9        Eb/G      Ab     Fm\nO Espírito Santo me revela\n         Bb  Ab/Bb  Ab/C  Bb/D\nQue Deus está neste lugar\n\n( Eb )\n\n Eb9   Cm7             Fm\nFica Jesus mais um pouquinho\n     Bb      Bb/Ab      Eb/G  Cm  Fm  Bb\nNão vai sem antes eu falar\n  Eb9   Eb/G      Ab9     Fm\nComo Tu És Maravilhoso\n       Bb4      Bb          Eb9\nTua presença alegrou este lugar\n\n( Ab/Bb  Bb/D )\n\n Eb9   Cm7             Fm\nFica Jesus mais um pouquinho\n     Bb      Bb/Ab      Eb/G  Cm  Fm  Bb\nNão vai sem antes eu falar\n  Eb9    Eb/G     Ab9     Fm\nComo Tu És Maravilhoso\n       Bb4      Bb         Eb  Ab/Bb\nTua presença alegrou este lugar\n\n( Eb )"
+    },
+    {
+      "id": "bondade-de-deus",
+      "title": "Bondade de Deus",
+      "artist": "Isaías Saad",
+      "key": "G",
+      "originalKey": "G",
+      "bpm": 64,
+      "category": "Adoração",
+      "fontSize": 10.5,
+      "chordColor": "#0284C7",
+      "updatedAt": "2026-12-12",
+      "content": "[Intro] G  C9  G  C9\n\n[Verso 1]\n        G\nTe amo, Deus\n        C9               G\nTua graça nunca falha\n          D/F#    Em7         C9          D\nTodos os dias eu estou em Tuas mãos\n               Em7          C9\nDesde quando me levanto\n         G    D/F#   Em7\nAté eu me deitar\n             C9          D           G\nEu cantarei da bondade de Deus\n\n[Refrão]\nC9                            G\nÉs fiel em todo tempo\nC9                                 G       D\nEm todo tempo Tu és tão, tão bom\nC9                                G   D/F#  Em7\nCom todo fôlego que tenho\n             C9          D           G\nEu cantarei da bondade de Deus\n\n[Verso 2]\n          G\nTua doce voz\n          C9               G\nQue me guia em meio ao fogo\n            D/F#  Em7          C9          D\nNa escuridão Tua presença me conforta\n            Em7          C9\nEu sei que és meu Pai\n            G    D/F#   Em7\nQue amigo és\n           C9            D           G\nEu vivo na bondade de Deus\n\n[Ponte]\nG/B             C9\nTua bondade me seguirá\n      D               G\nMe seguirá, Senhor\nG/B             C9\nTua bondade me seguirá\n      D               G\nMe seguirá, Senhor"
+    },
+    {
+      "id": "lugar-secreto",
+      "title": "Lugar Secreto",
+      "artist": "Gabriela Rocha",
+      "key": "C",
+      "originalKey": "C",
+      "bpm": 67,
+      "category": "Adoração",
+      "fontSize": 10.5,
+      "chordColor": "#0284C7",
+      "updatedAt": "2026-12-12",
+      "content": "[Intro] F7M  Am7  G  Dm7\n\n[Verso 1]\nF7M             Am7          G\nTu és tudo o que eu mais quero\nF7M             Am7          G\nO meu fôlego, Tu és\nF7M             Am7          G\nEm Teus braços é o meu lugar\nF7M             Am7          G\nEstou aqui, estou aqui\n\n[Pré-Refrão]\nF7M           Am7\nPai, eu amo Tua presença\nG                Dm7\nTeu sorriso é vida em mim\nF7M                 Am7\nEu seguro em Suas mãos\nG                   Dm7\nConfio em Ti, confio em Ti\n\n[Refrão]\n             F7M\nQuero ir mais fundo\n                 Am7\nLeva-me mais perto\n                   G\nOnde eu Te encontro\n                  Dm7\nNo lugar secreto\n\n             F7M\nAos Teus pés me rendo\n                    Am7\nPois a Tua glória quero ver\nG                  Dm7\nQuero ver, quero ver"
+    },
+    {
+      "id": "grande-e-o-senhor",
+      "title": "Grande É o Senhor",
+      "artist": "Adhemar de Campos",
+      "key": "A",
+      "originalKey": "A",
+      "bpm": 74,
+      "category": "Louvor",
+      "fontSize": 10.5,
+      "chordColor": "#0284C7",
+      "updatedAt": "2026-12-12",
+      "content": "[Intro] A  D9  A  D9  E4  E\n\n[Verso 1]\nA                           D9\nGrande é o Senhor e mui digno de louvor\nE                              F#m7\nNa cidade do nosso Deus, Seu santo monte\nA                       Bm7  C#m7  D9   E\nAlegria de toda terra\n\n[Verso 2]\nA                             D9\nGrande é o Senhor em quem nós temos a vitória\nE                                   F#m7\nQue nos ajuda contra o inimigo\nA                                  Bm7  C#m7  D9  E\nPor isso diante d'Ele nos prostramos\n\n[Refrão]\nA                            C#m7\nQueremos o Teu nome engrandecer\n     D9              C#m7        Bm7      E\nE agradecer-Te por Tua obra em nossas vidas\nA                             C#m7\nConfiamos em Teu infinito amor\n      D9                   C#m7\nPois só Tu és o Deus eterno\nBm7        E             A\nSobre toda terra e céus"
+    },
+    {
+      "id": "oceanos",
+      "title": "Oceanos (Onde Meus Pés Podem Falhar)",
+      "artist": "Ana Nóbrega",
+      "key": "D",
+      "originalKey": "D",
+      "bpm": 66,
+      "category": "Adoração",
+      "fontSize": 10.5,
+      "chordColor": "#0284C7",
+      "updatedAt": "2026-12-12",
+      "content": "[Intro] Bm7  A/C#  D  A  G\n\n[Verso 1]\nBm7                    A/C#     D\nTua voz me chama sobre as águas\n        A                     G\nOnde os meus pés podem falhar\nBm7                    A/C#     D\nE ali Te encontro no mistério\n        A                G\nEm meio ao mar, confiarei\n\n[Refrão]\nG         D        A\nAo Teu nome clamarei\nG             D         A\nE além das ondas olharei\n            G\nSe o mar crescer\n              D            A\nSomente em Ti descansarei\n            G         A     Bm7\nPois eu sou Teu e Tu és meu\n\n[Ponte]\nBm7                           G\nGuia-me pra que em tudo em Ti confie\n               D\nSobre as águas eu caminhe\n                 A\nPor onde quer que chames\nBm7                           G\nLeva-me mais fundo do que já estive\n                D\nE minha fé será mais firme\n                A\nSenhor, em Tua presença"
+    }
+  ]
+}

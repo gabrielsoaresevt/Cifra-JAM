@@ -1,0 +1,13 @@
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos temporários e PDFs exportados localmente
+*.log
+*.tmp
+pdf/

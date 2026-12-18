@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="description" content="Cifra JAM — Estúdio de cifras, catálogo local, modo palco com transposição e gerador de PDF A4." />
+  <title>Cifra JAM</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+
+  <!-- Fontes (com fallback local/sistema para uso 100% offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="assets/css/interface.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Backdrop da gaveta mobile -->
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- =================================================================== -->
+    <!-- SIDEBAR FIXA (DESKTOP) / GAVETA DESLIZANTE (MOBILE)                 -->
+    <!-- =================================================================== -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="Navegação principal">
+      <div class="sidebar-brand">
+        <button type="button" class="brand-link" data-nav="home" title="Cifra JAM — Início / Catálogo">
+          <div class="brand-logo" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">
+              <span>Cifra</span><span class="accent">JAM</span>
+            </div>
+            <div class="brand-subtitle">Estúdio de Cifras</div>
+          </div>
+        </button>
+
+        <button type="button" id="btnToggleSidebar" class="sidebar-collapse-btn" title="Recolher menu lateral" aria-label="Recolher menu lateral" aria-expanded="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="btnCloseDrawer" class="sidebar-close-btn" aria-label="Fechar menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-cta-wrap">
+        <button type="button" id="btnSidebarNewSong" class="btn btn-primary btn-block" title="Nova Cifra">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path><path d="M12 5v14"></path>
+          </svg>
+          <span>Nova Cifra</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Início &amp; Palco</div>
+
+        <button type="button" class="nav-item active" data-nav="home" title="Início / Catálogo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path>
+          </svg>
+          <span>Início / Catálogo</span>
+          <span class="nav-badge" id="navCountSongs">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="song" title="Modo Tocar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+          <span>Modo Tocar</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="editor" title="Editor de Cifras">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span>Editor de Cifras</span>
+        </button>
+
+        <div class="nav-section-label">Repertório</div>
+
+        <button type="button" class="nav-item" data-nav="artists" title="Artistas">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Artistas</span>
+          <span class="nav-badge" id="navCountArtists">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="favorites" title="Favoritos">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+          </svg>
+          <span>Favoritos</span>
+          <span class="nav-badge" id="navCountFavorites">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="setlists" title="Setlists">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15V6"></path><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"></path><path d="M12 12H3"></path><path d="M16 6H3"></path><path d="M12 18H3"></path>
+          </svg>
+          <span>Setlists</span>
+          <span class="nav-badge" id="navCountSetlists">0</span>
+        </button>
+
+        <div class="nav-section-label">Ferramentas</div>
+
+        <button type="button" class="nav-item" id="navChordDict" title="Dicionário de Acordes (Teclado / Piano)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Dicionário de Acordes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status">
+          <span class="sidebar-status-label">Armazenamento local</span>
+          <span class="status-pill"><span class="status-dot"></span>Pronto offline</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- ÁREA PRINCIPAL: BARRA SUPERIOR FIXA + <main id="mainContent">       -->
+    <!-- =================================================================== -->
+    <div class="app-main">
+      <header class="topbar" aria-label="Controles globais">
+        <div class="topbar-left">
+          <button type="button" id="btnOpenDrawer" class="mobile-menu-btn" aria-label="Abrir menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="topbar-search-wrap">
+            <div class="topbar-search-box">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="globalSearchInput"
+                class="topbar-search-input"
+                placeholder="Buscar música, artista ou trecho..."
+                autocomplete="off"
+              />
+            </div>
+            <div id="globalSearchDropdown" class="search-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Controles contextuais (ex.: Tom e Auto-scroll no Modo Palco) -->
+          <div id="topbarContextControls" class="topbar-context"></div>
+
+          <!-- Escala de fonte da interface (--font-scale em localStorage) -->
+          <div class="font-scale-group" title="Tamanho da fonte da interface">
+            <button type="button" id="btnFontDown" class="font-scale-btn" aria-label="Diminuir fonte">A-</button>
+            <span id="fontScaleLabel" class="font-scale-val">100%</span>
+            <button type="button" id="btnFontUp" class="font-scale-btn" aria-label="Aumentar fonte">A+</button>
+          </div>
+
+          <!-- Alternador Tema Claro / Escuro -->
+          <button type="button" id="btnToggleTheme" class="icon-btn" title="Alternar tema Claro / Escuro" aria-label="Alternar tema">
+            <span id="themeIconSlot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Container SPA onde todas as telas são injetadas -->
+      <main id="mainContent" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Raiz de modais e toasts -->
+  <div id="modalRoot"></div>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Bibliotecas PDF offline preservadas do projeto -->
+  <script src="assets/js/jspdf.umd.min.js"></script>
+  <script src="assets/js/fonts.js"></script>
+
+  <!-- Bibliotecas leves para transferência via QR Code e link comprimido -->
+  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+
+  <!-- Arquitetura SPA modular (padrão GranaSync) -->
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/modal-utils.js"></script>
+  <script src="assets/js/modals.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
