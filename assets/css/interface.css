@@ -3147,22 +3147,28 @@ body.is-resizing-panel * {
 }
 
 .qr-canvas-frame {
-  padding: 14px;
+  width: 100%;
+  max-width: 332px;
+  margin: 0 auto;
+  padding: 16px;
   background: #ffffff;
   border-radius: 16px;
   border: 2px solid var(--brand-200);
   box-shadow: var(--shadow-sm);
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.qr-canvas-frame canvas {
+.qr-canvas-frame canvas,
+.qr-canvas-frame img {
   display: block;
-  width: 240px;
-  height: 240px;
+  width: 296px;
   max-width: 100%;
   height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  image-rendering: pixelated;
 }
 
 .qr-link-row {

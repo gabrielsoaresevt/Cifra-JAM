@@ -3,7 +3,7 @@
  * Faz cache da casca da SPA, CSS, JS, imagens/ícones e catálogo data/cifras.json.
  */
 
-const CACHE_NAME = 'cifra-jam-v13';
+const CACHE_NAME = 'cifra-jam-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
