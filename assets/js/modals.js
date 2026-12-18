@@ -712,6 +712,72 @@
     });
   }
 
+  const SYNC_BASE_URL = 'https://gabrielsoaresevt.github.io/Cifra-JAM/';
+
+  /**
+   * Renderiza o QR Code em alta resolução com nível de correção L (módulos maiores e leitura mais rápida)
+   * e recorta exatamente a área útil da matriz para eliminar sobras assimétricas do QRious.
+   */
+  function renderCrispQrCanvas(canvas, value) {
+    const tempCanvas = document.createElement('canvas');
+    new global.QRious({
+      element: tempCanvas,
+      value,
+      size: 600,
+      level: 'L',
+      background: '#ffffff',
+      foreground: '#0f172a',
+      padding: 0,
+    });
+
+    const tCtx = tempCanvas.getContext('2d', { willReadFrequently: true });
+    const w = tempCanvas.width;
+    const h = tempCanvas.height;
+    const imgData = tCtx.getImageData(0, 0, w, h).data;
+
+    let minX = w;
+    let minY = h;
+    let maxX = -1;
+    let maxY = -1;
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * 4;
+        if (imgData[idx] < 200 || imgData[idx + 1] < 200 || imgData[idx + 2] < 200) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+
+    if (maxX >= minX && maxY >= minY) {
+      const qrW = maxX - minX + 1;
+      const qrH = maxY - minY + 1;
+      const qrSide = Math.max(qrW, qrH);
+      canvas.width = qrSide;
+      canvas.height = qrSide;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, qrSide, qrSide);
+      const offsetX = Math.floor((qrSide - qrW) / 2);
+      const offsetY = Math.floor((qrSide - qrH) / 2);
+      ctx.drawImage(tempCanvas, minX, minY, qrW, qrH, offsetX, offsetY, qrW, qrH);
+      return;
+    }
+
+    new global.QRious({
+      element: canvas,
+      value,
+      size: 300,
+      level: 'L',
+      background: '#ffffff',
+      foreground: '#0f172a',
+      padding: null,
+    });
+  }
+
   /**
    * Modal: Compartilhamento / Transferência via QR Code e Link Comprimido (lz-string + QRious)
    */
@@ -722,16 +788,11 @@
     }
 
     const compressed = global.LZString.compressToEncodedURIComponent(JSON.stringify(payload));
-    const baseUrl =
-      global.location.origin && global.location.origin !== 'null'
-        ? global.location.origin + global.location.pathname
-        : global.location.href.split('#')[0];
-    const syncUrl = `${baseUrl}#sync=${compressed}`;
+    const syncUrl = `${SYNC_BASE_URL}#sync=${compressed}`;
 
     const urlLen = syncUrl.length;
     const tooLargeForQr = urlLen > 2900;
     const denseQr = urlLen > 1600 && !tooLargeForQr;
-    const isFileProtocol = global.location.protocol === 'file:';
     const hasQrLib = typeof global.QRious === 'function';
 
     let warningHtml = '';
@@ -745,13 +806,6 @@
       warningHtml = `
         <div class="qr-warning-banner is-warn">
           <strong>Atenção:</strong> o catálogo possui muitos dados (${urlLen} caracteres) e o QR Code ficou denso. Se a câmera demorar para ler, copie o link abaixo ou envie cifras individuais.
-        </div>`;
-    }
-
-    if (isFileProtocol) {
-      warningHtml += `
-        <div class="qr-warning-banner">
-          Você está abrindo o arquivo localmente (<code>file://</code>). Para escanear o QR Code direto no celular, hospede o Cifra JAM em um endereço <code>http://</code> ou <code>https://</code>.
         </div>`;
     }
 
@@ -790,15 +844,7 @@
         const canvas = dialog.querySelector('#qrShareCanvas');
         if (canvas && hasQrLib && !tooLargeForQr) {
           try {
-            new global.QRious({
-              element: canvas,
-              value: syncUrl,
-              size: 248,
-              level: urlLen > 1400 ? 'L' : 'M',
-              background: '#ffffff',
-              foreground: '#0f172a',
-              padding: 4,
-            });
+            renderCrispQrCanvas(canvas, syncUrl);
           } catch {
             canvas.parentElement.innerHTML =
               '<p style="font-size:0.78rem;color:var(--text-muted);margin:0.5rem">Dados extensos demais para QR Code. Utilize o botão <strong>Copiar link</strong> abaixo.</p>';
